@@ -20,3 +20,24 @@ using the Olist public dataset.
 
 ## Project Status
 In Progress
+
+## Project Progress
+
+### Day 2: Data Preparation and Basic SQL Analysis
+
+- Prepared the Olist e-commerce dataset.
+- Created the MySQL database.
+- Imported the core e-commerce tables.
+- Practiced basic SQL queries.
+- Analyzed order volume, order status and product prices.
+
+### SQL Skills
+
+- SELECT
+- WHERE
+- GROUP BY
+- ORDER BY
+- COUNT()
+- SUM()
+- AVG()
+- LIMIT
