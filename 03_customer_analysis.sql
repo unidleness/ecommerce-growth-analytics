@@ -34,7 +34,7 @@ WHERE order_status='delivered'
 GROUP BY c.customer_unique_id
 HAVING purchase_num>=2) AS user_purchase
 
---计算每个真实用户的商品消费金额，并展示消费金额最高的 10 个用户。
+--计算每个真实用户的RFM。
 WITH user_rfm AS(
     SELECT
         c.customer_unique_id,
@@ -52,24 +52,4 @@ WITH user_rfm AS(
 SELECT *
 FROM user_rfm
 ORDER BY M DESC
-LIMIT 10;
-
---召出最近一次购买距离分析基准日最久的 10 个用户。
-WITH user_rfm AS(
-    SELECT
-        c.customer_unique_id,
-        DATEDIFF('2018-10-18',MAX(o.order_purchase_timestamp)) AS R,
-        COUNT(DISTINCT o.order_id) AS F,
-        SUM(oi.price) AS M
-	FROM customers c
-    JOIN orders o
-      ON c.customer_id=o.customer_id
-	JOIN order_itemS AS oi
-      ON o.order_id=oi.order_id
-	WHERE o.order_status='delivered'
-    GROUP BY c.customer_unique_id
-) 
-SELECT *
-FROM user_rfm
-ORDER BY F DESC
 LIMIT 10;
