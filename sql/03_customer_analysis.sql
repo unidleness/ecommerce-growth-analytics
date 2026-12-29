@@ -1,4 +1,4 @@
---统计每个城市的已交付订单数量，按照数量降序排列。
+--统计每个城市的已交付订单数量。
 SELECT 
 c.customer_city,
 COUNT(o.order_id) AS total_num
